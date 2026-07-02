@@ -149,8 +149,11 @@ router.post("/", async (req, res) => {
 
     res.status(201).json({ message: "Listing submitted successfully", data: mapItem(doc) });
   } catch (error) {
-    console.error("❌ POST user listing error:", error.message);
-    res.status(400).json({ message: error.message });
+    let msg = error.message || String(error);
+    // Strip long base64 data so the error reason isn't truncated in console logs
+    msg = msg.replace(/data:image\/[^;]+;base64,[^\s"}]+/g, '[BASE64_IMAGE_TRUNCATED]');
+    console.error("❌ POST user listing error:", msg);
+    res.status(400).json({ message: msg });
   }
 });
 
@@ -293,8 +296,11 @@ router.put("/:category/:id", async (req, res) => {
 
     res.json({ message: "Listing updated successfully", data: mapItem(updatedDoc) });
   } catch (error) {
-    console.error("❌ PUT user listing error:", error.message);
-    res.status(400).json({ message: error.message });
+    let msg = error.message || String(error);
+    // Strip long base64 data so the error reason isn't truncated in console logs
+    msg = msg.replace(/data:image\/[^;]+;base64,[^\s"}]+/g, '[BASE64_IMAGE_TRUNCATED]');
+    console.error("❌ PUT user listing error:", msg);
+    res.status(400).json({ message: msg });
   }
 });
 
